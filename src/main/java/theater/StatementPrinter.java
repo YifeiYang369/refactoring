@@ -27,7 +27,8 @@ public class StatementPrinter {
 
         // 循环3：只构建结果字符串
         for (Performance p : invoice.getPerformances()) {
-            result.append(String.format("  %s: %s (%s seats)%n", getPlay(p).getName(), usd(getAmount(p)), p.getAudience()));
+            result.append(String.format("  %s: %s (%s seats)%n",
+                    getPlay(p).getName(), usd(getAmount(p)), p.getAudience()));
         }
 
         result.append(String.format("Amount owed is %s%n", usd(getTotalAmount())));
@@ -57,18 +58,18 @@ public class StatementPrinter {
         return NumberFormat.getCurrencyInstance(Locale.US).format(totalAmount / Constants.PERCENT_FACTOR);
     }
 
-    private int getVolumeCredits(Performance p) {
+    private int getVolumeCredits(Performance perfomance) {
         int result = 0;
-        result += Math.max(p.getAudience() - Constants.BASE_VOLUME_CREDIT_THRESHOLD, 0);
+        result += Math.max(perfomance.getAudience() - Constants.BASE_VOLUME_CREDIT_THRESHOLD, 0);
         // add extra credit for every five comedy attendees
-        if ("comedy".equals(getPlay(p).getType())) {
-            result += p.getAudience() / Constants.COMEDY_EXTRA_VOLUME_FACTOR;
+        if ("comedy".equals(getPlay(perfomance).getType())) {
+            result += perfomance.getAudience() / Constants.COMEDY_EXTRA_VOLUME_FACTOR;
         }
         return result;
     }
 
-    private Play getPlay(Performance p) {
-        return plays.get(p.getPlayID());
+    private Play getPlay(Performance performance) {
+        return plays.get(performance.getPlayID());
     }
 
     private int getAmount(Performance performance) {
